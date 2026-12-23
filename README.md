@@ -8,7 +8,7 @@ downloading, play what is ready, and delete it once watched. The TV-side compani
 
 ![The library, with a video playing on in a small window](showcase/screens/readme.webp)
 
-Young: the player of 0.3.0 has not been tried on a real TV yet, and there is no APK to download.
+Young, tried on one TV only (a Philips Google TV), and there is no APK to download.
 Kotlin, Compose for TV, Media3 ExoPlayer. `minSdk` 26 (Android 8).
 
 ## What it does

@@ -7,6 +7,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.zIndex
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.PlayerView
@@ -56,52 +58,58 @@ fun MiniPlayer(modifier: Modifier, onFocusChange: (Boolean) -> Unit, onOpen: () 
         player?.addListener(listener)
         onDispose { player?.removeListener(listener) }
     }
-    Surface(
-        onClick = onOpen,
-        modifier = modifier.width(272.dp).onFocusChanged {
-            focused = it.hasFocus
-            onFocusChange(it.hasFocus)
-        },
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(6.dp)),
-        colors = ClickableSurfaceDefaults.colors(
-            containerColor = Color(0xFF1F1F23), contentColor = OnBackground,
-            focusedContainerColor = Color(0xFF1F1F23), focusedContentColor = OnBackground,
-        ),
-        border = ClickableSurfaceDefaults.border(
-            border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.2f)), shape = RoundedCornerShape(6.dp)),
-            focusedBorder = Border(BorderStroke(3.dp, OnBackground), shape = RoundedCornerShape(6.dp)),
-        ),
-        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-    ) {
-        Column(Modifier.fillMaxWidth().padding(4.dp)) {
-            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Color.Black)) {
-                AndroidView(
-                    factory = { context ->
-                        PlayerView(context).apply {
-                            useController = false
-                            isFocusable = false
-                            descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
-                            this.player = player
-                        }
-                    },
-                    modifier = Modifier.fillMaxSize(),
-                    // Awake while it plays; a paused window lets the screensaver come.
-                    update = { it.keepScreenOn = playing },
-                    onRelease = { it.player = null },
+    // The video sits over the button, not inside it: a Surface draws its content in a layer
+    // of its own, where a SurfaceView's opening shows the layer behind instead of the video.
+    Box(modifier.width(272.dp)) {
+        Surface(
+            onClick = onOpen,
+            modifier = Modifier.fillMaxWidth().onFocusChanged {
+                focused = it.hasFocus
+                onFocusChange(it.hasFocus)
+            },
+            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(6.dp)),
+            colors = ClickableSurfaceDefaults.colors(
+                containerColor = Color(0xFF1F1F23), contentColor = OnBackground,
+                focusedContainerColor = Color(0xFF1F1F23), focusedContentColor = OnBackground,
+            ),
+            border = ClickableSurfaceDefaults.border(
+                border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.2f)), shape = RoundedCornerShape(6.dp)),
+                focusedBorder = Border(BorderStroke(3.dp, OnBackground), shape = RoundedCornerShape(6.dp)),
+            ),
+            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+        ) {
+            Column(Modifier.fillMaxWidth().padding(4.dp)) {
+                Spacer(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+                Text(
+                    if (focused) stringResource(R.string.mini_hint) else title,
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 5.dp),
                 )
-                if (!playing) {
-                    Box(Modifier.align(Alignment.Center).background(Color.Black.copy(alpha = 0.6f), CircleShape).padding(8.dp)) {
-                        Icon(painterResource(R.drawable.ic_pause), contentDescription = stringResource(R.string.pause), modifier = Modifier.size(24.dp))
+            }
+        }
+        // zIndex: a focused Surface raises itself and would cover the video.
+        Box(Modifier.zIndex(1f).padding(4.dp).fillMaxWidth().aspectRatio(16f / 9f).background(Color.Black)) {
+            AndroidView(
+                factory = { context ->
+                    PlayerView(context).apply {
+                        useController = false
+                        isFocusable = false
+                        descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+                        this.player = player
                     }
+                },
+                modifier = Modifier.fillMaxSize(),
+                // Awake while it plays; a paused window lets the screensaver come.
+                update = { it.keepScreenOn = playing },
+                onRelease = { it.player = null },
+            )
+            if (!playing) {
+                Box(Modifier.align(Alignment.Center).background(Color.Black.copy(alpha = 0.6f), CircleShape).padding(8.dp)) {
+                    Icon(painterResource(R.drawable.ic_pause), contentDescription = stringResource(R.string.pause), modifier = Modifier.size(24.dp), tint = OnBackground)
                 }
             }
-            Text(
-                if (focused) stringResource(R.string.mini_hint) else title,
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 6.dp, vertical = 5.dp),
-            )
         }
     }
 }

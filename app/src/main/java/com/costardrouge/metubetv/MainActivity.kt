@@ -442,7 +442,13 @@ fun HomeScreen() {
                         away || stuck
                     },
                 onFocusChange = { miniFocused = it },
-                onOpen = { Playback.current?.let { context.startActivity(it.intent) } },
+                onOpen = {
+                    Playback.current?.let {
+                        // The window goes with its focus, which would fall on the rail and open it on the way back.
+                        enterContent()
+                        context.startActivity(it.intent)
+                    }
+                },
             )
         }
     }
