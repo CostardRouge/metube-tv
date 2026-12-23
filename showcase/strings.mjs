@@ -1,0 +1,156 @@
+// The showcase's words, in its two languages. {{root}} and {{version}} are filled in by scripts/showcase.mjs.
+
+const REPO = "https://github.com/CostardRouge/metube-tv";
+const METUBE = "https://github.com/alexta69/metube";
+const WEB = "https://costardrouge.github.io/metube-web/";
+const SENDER = "https://github.com/CostardRouge/metube-extension";
+const ORBE = "https://github.com/CostardRouge/orbe";
+const PRIVACY = "https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement";
+
+export const en = {
+  title: "MeTube TV: your self-hosted MeTube on Android TV",
+  description: "An Android TV app that plays what your self-hosted MeTube downloaded. Made for a remote: Back does one thing at a time, and the video plays on while you browse.",
+  skip: "Skip to the content",
+  nav: "This page",
+  navBack: "The Back key",
+  navInstall: "Install",
+  source: "Source code",
+  otherLang: "Français",
+
+  heroTitle: "Your MeTube, on the TV",
+  heroBody: `An Android TV app that plays what your own <a href="${METUBE}">MeTube</a> downloaded. Here is the remote: try it.`,
+  demoLabel: "The app, with its remote",
+  keyUp: "Up", keyDown: "Down", keyLeft: "Left", keyRight: "Right", keyBack: "Back",
+
+  play: "A video is playing. Press Back: it won’t stop.",
+  controls: "The controls are up. OK pauses, Back clears them.",
+  paused: "Paused, with the controls on the picture. Back clears them.",
+  still: "Now you can look at the picture. Back leaves the video, OK brings the controls up.",
+  mini: "The library is back, and the video plays on in its corner. Back again goes to it.",
+  window: "The small window has the focus. OK for full screen, Back to close it.",
+  home: "Your library. OK resumes this video, Down goes to the next row.",
+  rows: "Your favourites, then what MeTube is downloading. Up goes back.",
+  menu: "The side menu: your lists, then the channels. Right goes back to the videos.",
+
+  backTitle: "Back takes one thing away at a time",
+  backBody: "You pause to look at something, and the controls sit right on top of it. On most players, Back then throws you out of the film. Here it only ever removes what is on top.",
+  back1: "First, the controls",
+  back1Body: "The picture stays, bare, for as long as you like.",
+  back2: "Then, the full screen",
+  back2Body: "A video that plays carries on in a corner of the library while you look for the next one. A paused one closes, and its position is kept.",
+  back3: "Then, the small window",
+  back3Body: "Back goes to it, and once more closes it. Prefer a clean exit? One setting turns the window off.",
+
+  playerTitle: "The usual controls, within thumb’s reach",
+  playerBody: "Favourite, repeat, speed from 0.75 to 2×, subtitles, audio track, small window. The speed you choose is kept for the next videos.",
+  playerBody2: "Hold Left or Right on the timeline and it goes faster and faster. When a video ends, the app offers to delete it from MeTube, watch it again or keep it.",
+  optionsAlt: "The player with its controls: Favourite and Repeat are on, in red, beside the speed and the subtitles.",
+
+  homeTitle: "Your server, your television, little else",
+  home1: "One permission",
+  home1Body: "Internet, to reach your MeTube. YouTube provides the thumbnails and the channel names; nothing else is contacted.",
+  home2: "Behind your login",
+  home2Body: "A username and password, or a Cloudflare Access service token, sent with every request. They stay in the app’s private storage, out of any backup.",
+  home3: "Nothing left running",
+  home3Body: "No background service. Leave the app and the video stops, small window included.",
+  home4: "What your TV can play",
+  home4Body: "MP4 in H.264 plays everywhere. VP9 and AV1 depend on the decoders in your television: the README says how to check them.",
+
+  installTitle: "Build it, install it",
+  installBody: "It is young, and there is no APK to download yet. You need Android 8 or later on the TV, and a MeTube of your own.",
+  step1: "Build",
+  step1Body: "With JDK 17 and the Android SDK, platform 34.",
+  step2: "Install",
+  step2Body: "Over your network, with your TV’s own address, once USB or network debugging is on. Turn it off again afterwards.",
+  step3: "Give it your address",
+  step3Body: "In the app’s Settings, with the remote. Long secrets can be sent from a computer instead: the README has the command.",
+  readme: "Read the README",
+
+  familyTitle: "The rest of the family",
+  familyBody: `<a href="${SENDER}">MeTube Sender</a>, a Chrome extension, sends videos from YouTube to MeTube. <a href="${WEB}">MeTube Web</a> plays the same library in a browser. <a href="${ORBE}">Orbe</a> is the Android TV home screen the app opens from in my living room.`,
+
+  legalTitle: "Legal notice",
+  legalPublisher: "Publisher",
+  legalPublisherBody: `Steeve Pommier, a private individual, on a non-commercial basis. Contact: <a href="${REPO}">the repository on GitHub</a>.`,
+  legalHost: "Hosting",
+  legalHostBody: `GitHub Pages: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. Like any host, GitHub processes your IP address to deliver the page; see <a href="${PRIVACY}">its privacy statement</a>.`,
+  legalYou: "What this page knows about you",
+  legalYouBody: "Nothing. It counts no visit, sets no cookie, stores nothing in your browser and loads nothing from another site.",
+  legalLicence: "Licence",
+  legalLicenceBody: `MeTube TV is free software under the <a href="${REPO}/blob/main/LICENSE">MIT licence</a>; this page’s font, Familjen Grotesk, is under the <a href="{{root}}fonts/OFL.txt">SIL Open Font License</a>. It is not affiliated with MeTube, YouTube or Google.`,
+  demoNote: "The screens are drawn by the app itself on a made-up library, not photographed from a TV.",
+};
+
+export const fr = {
+  title: "MeTube TV : votre MeTube auto-hébergé sur Android TV",
+  description: "Une application Android TV qui lit ce que votre MeTube auto-hébergé a téléchargé. Pensée pour la télécommande : Retour fait une chose à la fois, et la vidéo continue pendant que vous parcourez la bibliothèque.",
+  skip: "Aller au contenu",
+  nav: "Cette page",
+  navBack: "La touche Retour",
+  navInstall: "Installer",
+  source: "Code source",
+  otherLang: "English",
+
+  heroTitle: "Votre MeTube, sur la télé",
+  heroBody: `Une application Android TV qui lit ce que votre propre <a href="${METUBE}">MeTube</a> a téléchargé. Voici la télécommande : essayez-la.`,
+  demoLabel: "L’application et sa télécommande",
+  keyUp: "Haut", keyDown: "Bas", keyLeft: "Gauche", keyRight: "Droite", keyBack: "Retour",
+
+  play: "Une vidéo est en cours. Appuyez sur Retour : elle ne s’arrête pas.",
+  controls: "Les commandes sont là. OK met en pause, Retour les efface.",
+  paused: "En pause, avec les commandes sur l’image. Retour les efface.",
+  still: "L’image est dégagée. Retour quitte la vidéo, OK rappelle les commandes.",
+  mini: "La bibliothèque est revenue, et la vidéo continue dans son coin. Retour encore pour aller dessus.",
+  window: "La petite fenêtre est sélectionnée. OK pour le plein écran, Retour pour la fermer.",
+  home: "Votre bibliothèque. OK reprend cette vidéo, Bas passe à la rangée suivante.",
+  rows: "Vos favoris, puis ce que MeTube télécharge. Haut pour revenir.",
+  menu: "Le menu latéral : vos listes, puis les chaînes. Droite revient aux vidéos.",
+
+  backTitle: "Retour n’enlève qu’une chose à la fois",
+  backBody: "Vous mettez en pause pour regarder un détail, et les commandes sont posées dessus. Sur la plupart des lecteurs, Retour vous sort alors du film. Ici, il n’enlève que ce qui est au-dessus.",
+  back1: "D’abord, les commandes",
+  back1Body: "L’image reste, dégagée, aussi longtemps que vous voulez.",
+  back2: "Ensuite, le plein écran",
+  back2Body: "Une vidéo en lecture continue dans un coin de la bibliothèque pendant que vous cherchez la suivante. Une vidéo en pause se ferme, et sa position est gardée.",
+  back3: "Enfin, la petite fenêtre",
+  back3Body: "Retour va dessus, et une fois de plus la ferme. Vous préférez sortir d’un coup ? Un réglage désactive la fenêtre.",
+
+  playerTitle: "Les commandes habituelles, sous le pouce",
+  playerBody: "Favori, répétition, vitesse de 0,75 à 2×, sous-titres, piste audio, petite fenêtre. La vitesse choisie est gardée pour les vidéos suivantes.",
+  playerBody2: "Gardez Gauche ou Droite enfoncé sur la barre de temps : l’avance s’accélère. À la fin d’une vidéo, l’application propose de la supprimer de MeTube, de la revoir ou de la garder.",
+  optionsAlt: "Le lecteur et ses commandes : Favori et Répéter sont activés, en rouge, à côté de la vitesse et des sous-titres.",
+
+  homeTitle: "Votre serveur, votre télé, et presque rien d’autre",
+  home1: "Une seule autorisation",
+  home1Body: "Internet, pour joindre votre MeTube. YouTube fournit les miniatures et le nom des chaînes ; rien d’autre n’est contacté.",
+  home2: "Derrière votre connexion",
+  home2Body: "Un identifiant et un mot de passe, ou un jeton de service Cloudflare Access, envoyés à chaque requête. Ils restent dans le stockage privé de l’application, hors de toute sauvegarde.",
+  home3: "Rien ne tourne derrière",
+  home3Body: "Aucun service en arrière-plan. Quittez l’application et la vidéo s’arrête, petite fenêtre comprise.",
+  home4: "Ce que votre télé sait lire",
+  home4Body: "Le MP4 en H.264 passe partout. VP9 et AV1 dépendent des décodeurs de votre téléviseur : le README explique comment les vérifier.",
+
+  installTitle: "À compiler, puis à installer",
+  installBody: "Le projet est jeune, et il n’y a pas encore d’APK à télécharger. Il faut Android 8 ou plus récent sur la télé, et un MeTube à vous.",
+  step1: "Compiler",
+  step1Body: "Avec le JDK 17 et le SDK Android, plateforme 34.",
+  step2: "Installer",
+  step2Body: "Par votre réseau, avec l’adresse de votre télé, une fois le débogage USB ou réseau activé. Désactivez-le ensuite.",
+  step3: "Donner votre adresse",
+  step3Body: "Dans les Réglages de l’application, à la télécommande. Les longs secrets peuvent s’envoyer depuis un ordinateur : la commande est dans le README.",
+  readme: "Lire le README (en anglais)",
+
+  familyTitle: "Le reste de la famille",
+  familyBody: `<a href="${SENDER}">MeTube Sender</a>, une extension Chrome, envoie les vidéos de YouTube vers MeTube. <a href="${WEB}fr/">MeTube Web</a> lit la même bibliothèque dans un navigateur. <a href="${ORBE}">Orbe</a> est l’écran d’accueil Android TV d’où l’application s’ouvre dans mon salon.`,
+
+  legalTitle: "Mentions légales",
+  legalPublisher: "Éditeur",
+  legalPublisherBody: `Steeve Pommier, particulier, à titre non commercial. Contact : <a href="${REPO}">le dépôt sur GitHub</a>.`,
+  legalHost: "Hébergement",
+  legalHostBody: `GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Comme tout hébergeur, GitHub traite votre adresse IP pour livrer la page ; voir <a href="${PRIVACY}">sa déclaration de confidentialité</a>.`,
+  legalYou: "Ce que cette page sait de vous",
+  legalYouBody: "Rien. Elle ne compte aucune visite, ne dépose aucun cookie, ne garde rien dans votre navigateur et ne charge rien d’un autre site.",
+  legalLicence: "Licence",
+  legalLicenceBody: `MeTube TV est un logiciel libre sous <a href="${REPO}/blob/main/LICENSE">licence MIT</a> ; la police de cette page, Familjen Grotesk, est sous <a href="{{root}}fonts/OFL.txt">SIL Open Font License</a>. Il n’est affilié ni à MeTube, ni à YouTube, ni à Google.`,
+  demoNote: "Les écrans sont dessinés par l’application elle-même sur une bibliothèque inventée, pas photographiés sur une télé.",
+};

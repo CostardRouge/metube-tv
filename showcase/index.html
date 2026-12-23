@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="{{site}}">
+<link rel="alternate" hreflang="fr" href="{{site}}fr/">
+<link rel="alternate" hreflang="x-default" href="{{site}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2ca45">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1230">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeTube TV">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{site}}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MeTube TV">
+<meta property="og:locale" content="{{locale}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}icon.svg" type="image/svg+xml">
+<link rel="preload" href="{{root}}fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}site.css">
+<script type="module" src="{{root}}site.js"></script>
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+
+<header class="top">
+  <a class="brand" href="#main"><img src="{{root}}icon.svg" width="38" height="38" alt=""><b>MeTube TV</b></a>
+  <nav aria-label="{{nav}}">
+    <a class="wide" href="#back">{{navBack}}</a>
+    <a class="wide" href="#install">{{navInstall}}</a>
+    <a class="wide" href="https://github.com/CostardRouge/metube-tv">{{source}}</a>
+    <a class="pill" href="{{otherHref}}" hreflang="{{other}}" lang="{{other}}">{{otherLang}}</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1>{{heroTitle}}</h1>
+    <p class="lead">{{heroBody}}</p>
+    <div class="sofa" id="demo" data-screens="{{root}}screens/{{lang}}-" role="group" aria-label="{{demoLabel}}">
+      <div class="tv" data-state="play">
+        <div class="screen">
+          <img class="under" id="under" src="{{root}}screens/{{lang}}-home.webp" width="1920" height="1080" alt="">
+          <video id="film" src="{{root}}screens/film.mp4" poster="{{root}}screens/film.webp" width="1280" height="720" muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
+          <img class="over" id="playing" src="{{root}}screens/{{lang}}-playing.webp" width="1920" height="540" alt="">
+          <img class="over" id="paused" src="{{root}}screens/{{lang}}-paused.webp" width="1920" height="540" alt="">
+        </div>
+      </div>
+      <div class="remote" id="remote" hidden>
+        <div class="pad">
+          <button type="button" data-key="up" aria-label="{{keyUp}}"></button>
+          <button type="button" data-key="left" aria-label="{{keyLeft}}"></button>
+          <button type="button" data-key="ok">OK</button>
+          <button type="button" data-key="right" aria-label="{{keyRight}}"></button>
+          <button type="button" data-key="down" aria-label="{{keyDown}}"></button>
+        </div>
+        <button type="button" class="back" data-key="back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5 4 10l5 5M4.500 10H15a5 5 0 0 1 0 10h-3"/></svg>{{keyBack}}</button>
+      </div>
+      <p class="status" id="status" aria-live="polite">{{play}}</p>
+    </div>
+    <script type="application/json" id="states">{{states}}</script>
+  </section>
+
+  <div class="green">
+    <section id="back">
+      <h2>{{backTitle}}</h2>
+      <p class="lead">{{backBody}}</p>
+      <ol class="steps">
+        <li><h3>{{back1}}</h3><p>{{back1Body}}</p></li>
+        <li><h3>{{back2}}</h3><p>{{back2Body}}</p></li>
+        <li><h3>{{back3}}</h3><p>{{back3Body}}</p></li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="player">
+    <figure>
+      <div class="still"><img src="{{root}}screens/{{lang}}-options.webp" width="1920" height="1080" alt="{{optionsAlt}}" loading="lazy"></div>
+    </figure>
+    <div>
+      <h2>{{playerTitle}}</h2>
+      <p>{{playerBody}}</p>
+      <p>{{playerBody2}}</p>
+    </div>
+  </section>
+
+  <section class="home">
+    <h2>{{homeTitle}}</h2>
+    <dl>
+      <div><dt>{{home1}}</dt><dd>{{home1Body}}</dd></div>
+      <div><dt>{{home2}}</dt><dd>{{home2Body}}</dd></div>
+      <div><dt>{{home3}}</dt><dd>{{home3Body}}</dd></div>
+      <div><dt>{{home4}}</dt><dd>{{home4Body}}</dd></div>
+    </dl>
+  </section>
+
+  <div class="purple">
+    <section id="install">
+      <h2>{{installTitle}}</h2>
+      <p class="lead">{{installBody}}</p>
+      <ol class="how">
+        <li><div><h3>{{step1}}</h3><p>{{step1Body}}</p></div><pre tabindex="0"><code>git clone https://github.com/CostardRouge/metube-tv
+cd metube-tv
+./gradlew assembleRelease</code></pre></li>
+        <li><div><h3>{{step2}}</h3><p>{{step2Body}}</p></div><pre tabindex="0"><code>adb connect 192.168.1.50
+adb install -r app/build/outputs/apk/release/app-release.apk</code></pre></li>
+        <li><div><h3>{{step3}}</h3><p>{{step3Body}}</p></div></li>
+      </ol>
+      <p class="actions"><a class="btn" href="https://github.com/CostardRouge/metube-tv#readme">{{readme}}</a></p>
+    </section>
+  </div>
+
+  <section class="family">
+    <h2>{{familyTitle}}</h2>
+    <p>{{familyBody}}</p>
+  </section>
+</main>
+
+<footer>
+  <h2>{{legalTitle}}</h2>
+  <dl>
+    <div><dt>{{legalPublisher}}</dt><dd>{{legalPublisherBody}}</dd></div>
+    <div><dt>{{legalHost}}</dt><dd>{{legalHostBody}}</dd></div>
+    <div><dt>{{legalYou}}</dt><dd>{{legalYouBody}}</dd></div>
+    <div><dt>{{legalLicence}}</dt><dd>{{legalLicenceBody}}</dd></div>
+  </dl>
+  <p class="foot"><span>Version {{version}}</span> <span>{{demoNote}}</span></p>
+</footer>
+</body>
+</html>
