@@ -1,0 +1,6 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "files": { "includes": ["scripts/**", "showcase/*.js", "showcase/*.mjs", "showcase/*.css", "test/**", ".github/*.mjs", "package.json"] },
+  "formatter": { "enabled": false },
+  "linter": { "enabled": true, "rules": { "preset": "recommended", "complexity": { "noImportantStyles": "off" }, "style": { "noDescendingSpecificity": "off" } } }
+}
