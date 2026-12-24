@@ -44,7 +44,7 @@ test("llms.txt is published and names both pages", () => {
 });
 
 test("the page counts nobody, as its legal notice says", () => {
-  assert.doesNotMatch(read("_site/site.js") + read(pages.en), /umami|localStorage|document\.cookie|fetch\(/);
+  assert.doesNotMatch(read("_site/site.js") + read(pages.en), /insight\.|data-website-id|localStorage|document\.cookie|fetch\(/);
 });
 
 test("the app takes its version from package.json", () => {
