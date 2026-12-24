@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// package.json is the one place the version is written (CLAUDE.md, rule 4).
+val appVersion = Regex("\"version\":\\s*\"(\\d+)\\.(\\d+)\\.(\\d+)\"").find(rootProject.file("package.json").readText())
+    ?.groupValues ?: error("package.json holds no x.y.z version")
+
 android {
     namespace = "com.costardrouge.metubetv"
     compileSdk = 34
@@ -12,8 +16,8 @@ android {
         applicationId = "com.costardrouge.metubetv"
         minSdk = 26
         targetSdk = 34
-        versionCode = 5
-        versionName = "0.3.1"
+        versionCode = appVersion.drop(1).fold(0) { code, part -> code * 100 + part.toInt() }
+        versionName = appVersion.drop(1).joinToString(".")
     }
 
     buildTypes {

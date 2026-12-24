@@ -14,7 +14,7 @@ const SITE = "https://costardrouge.github.io/metube-tv/";
 const STATES = ["play", "controls", "paused", "still", "mini", "window", "home", "rows", "menu"];
 
 const template = await readFile(join(root, "showcase/index.html"), "utf8");
-const version = /versionName = "([^"]+)"/.exec(await readFile(join(root, "app/build.gradle.kts"), "utf8"))[1];
+const { version } = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 // "<" is escaped so that no text can close the script it is written in.
 const json = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 
