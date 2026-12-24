@@ -8,3 +8,6 @@ local.properties
 .DS_Store
 .kotlin/
 _site/
+node_modules/
+.env
+.vscode/
