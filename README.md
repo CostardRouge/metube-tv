@@ -58,6 +58,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 `./gradlew assembleRelease` gives a smaller and much smoother app. It is signed with your own debug
 key, so build it on the same computer each time, or the TV refuses the update.
 
+The version is written in `package.json` alone: the app and the showcase both read it.
+[CHANGELOG.md](CHANGELOG.md) says what each one brought.
+
 ## Settings
 
 On the TV: **Settings** (top right of Home). Typing a secret with a remote is slow, so they can
@@ -93,6 +96,7 @@ or set MeTube's default format to MP4.
 
 `showcase/` is the page on GitHub Pages, in English and French. `node scripts/showcase.mjs --serve`
 puts it together and serves it on `http://localhost:4340/metube-tv/`; a push to `main` publishes it.
+`node --test` checks what it wrote (Node 22 or later, nothing to install).
 Its screens were drawn by the app's own code, off the TV, on a made-up library.
 
 ## The family

@@ -1,0 +1,33 @@
+# Dependabot, the portfolio's shape (COMMON-PROJECT-SPEC.md, C20), for a Gradle
+# project: monthly, after a cooldown; one pull request for every minor and
+# patch, the build's own tools (Android plugin, Kotlin) in one of their own; a
+# major alone. No npm block: package.json holds no dependency.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    open-pull-requests-limit: 3
+    groups:
+      tooling:
+        patterns: ['com.android.*', 'org.jetbrains.kotlin*', 'gradle-wrapper']
+        update-types: [minor, patch]
+      minor-and-patch:
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

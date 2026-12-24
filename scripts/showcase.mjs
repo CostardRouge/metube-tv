@@ -14,7 +14,7 @@ const SITE = "https://costardrouge.github.io/metube-tv/";
 const STATES = ["play", "controls", "paused", "still", "mini", "window", "home", "rows", "menu"];
 
 const template = await readFile(join(root, "showcase/index.html"), "utf8");
-const version = /versionName = "([^"]+)"/.exec(await readFile(join(root, "app/build.gradle.kts"), "utf8"))[1];
+const { version } = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 // "<" is escaped so that no text can close the script it is written in.
 const json = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 
@@ -23,7 +23,7 @@ if (missing.length) throw new Error(`Only in one language: ${missing.join(", ")}
 
 await rm(out, { recursive: true, force: true });
 await mkdir(join(out, "fr"), { recursive: true });
-for (const name of ["site.css", "site.js", "icon.svg", "og.png", "screens", "fonts"]) await cp(join(root, "showcase", name), join(out, name), { recursive: true });
+for (const name of ["site.css", "site.js", "icon.svg", "favicon-32.png", "apple-touch-icon.png", "og.png", "llms.txt", "screens", "fonts"]) await cp(join(root, "showcase", name), join(out, name), { recursive: true });
 
 for (const [lang, strings] of [["en", en], ["fr", fr]]) {
   const french = lang === "fr";

@@ -1,0 +1,10 @@
+# Version, releases, CI and builds
+
+Read before touching the version, `CHANGELOG.md`, `.github/`, Gradle or signing.
+
+- 2026-12-24 — **The version is written once, in `package.json`.** It stood in `app/build.gradle.kts` alone, which `release.mjs` cannot read, and nothing told steevepommier.com's weekly check that a version had come out: the page showed 0.3.0 for an app at 0.3.1. Gradle now reads `package.json`, and derives `versionCode` as `major × 10000 + minor × 100 + patch` (301 for 0.3.1; it was 5, and Android only asks that it never goes down). *How to apply*: a release sets `package.json` and the changelog, never Gradle; minor and patch stay under 100.
+- 2026-12-24 — **0.3.1 is the first numbered release**, with everything the app does in its section. 0.3.0 was one commit, the same morning, never tagged: no section, no backfill.
+- 2026-12-24 — **No APK on a release yet.** The release build is signed with the machine's own debug key, so that it installs over a debug build and the launcher's answer on the module card, pinned to the certificate, stays. A CI build would carry another key, and Android refuses an update signed otherwise. It takes a key of the project's own (a repository secret, used by a step appended to `release.yml`'s `publish`, as `metube-extension` does for its zip) and one uninstall on the TV: the owner's decision.
+- 2026-12-24 — **CI builds `assembleRelease` too**, because R8 breaks what a debug build does not. The runner has the Android SDK; its debug key is thrown away with it, and no APK is kept.
+- 2026-12-24 — **Building in a cloud session works**: Google's `commandlinetools-linux` archive, `sdkmanager "platforms;android-34" "build-tools;34.0.0"`, then `local.properties` with `sdk.dir` (ignored by git). JDK 21 builds it as well as 17. There is no emulator there: say what was not seen on a screen.
+- 2026-12-24 — **Dependabot will meet `compileSdk` 34.** Newer androidx releases ask for a higher one, and a higher Android plugin for a higher Gradle: a red monthly pull request is fixed in its own branch by raising them together, or held, never merged red (C20).

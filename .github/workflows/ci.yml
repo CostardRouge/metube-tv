@@ -1,0 +1,44 @@
+name: CI
+
+# The gate of CLAUDE.md, on every pull request and on main (C15): the
+# showcase's JavaScript linted, tested and built, then the app's unit tests,
+# Android Lint and both APKs, R8's included.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  showcase:
+    name: Showcase & version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      # An exact version, the one CLAUDE.md names: the repository keeps no npm dependency.
+      - run: npx --yes @biomejs/biome@2.5.15 lint --error-on-warnings .
+      - run: node --test
+
+  app:
+    name: Tests, lint & APKs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      # The runner carries the Android SDK; the plugin fetches a platform it lacks.
+      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease
