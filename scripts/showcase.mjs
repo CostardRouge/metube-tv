@@ -23,7 +23,7 @@ if (missing.length) throw new Error(`Only in one language: ${missing.join(", ")}
 
 await rm(out, { recursive: true, force: true });
 await mkdir(join(out, "fr"), { recursive: true });
-for (const name of ["site.css", "site.js", "icon.svg", "og.png", "screens", "fonts"]) await cp(join(root, "showcase", name), join(out, name), { recursive: true });
+for (const name of ["site.css", "site.js", "icon.svg", "favicon-32.png", "apple-touch-icon.png", "og.png", "llms.txt", "screens", "fonts"]) await cp(join(root, "showcase", name), join(out, name), { recursive: true });
 
 for (const [lang, strings] of [["en", en], ["fr", fr]]) {
   const french = lang === "fr";

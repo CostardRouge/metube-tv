@@ -1,0 +1,22 @@
+# MeTube TV
+
+> An Android TV app for a self-hosted MeTube: browse what it downloaded in rows, resume, play and delete once watched, all with a remote. Free, MIT-licensed, to build from its source: there is no APK to download yet.
+
+MeTube (github.com/alexta69/metube) downloads videos to a server at home; its own page is made for downloading, in a browser. MeTube TV asks for the address of your MeTube, reads its history and shows it on the television: what to resume, the favourites, what is downloading, then one row per channel.
+
+The Back key takes one thing away at a time: the controls first, so a paused picture can be looked at bare, then the full screen. A video that plays goes on in a small window over the library while one looks for the next. The player has favourite, repeat, speed from 0.75 to 2×, subtitles when MeTube saved them, and audio tracks. When a video ends, the app offers to delete it from MeTube, watch it again or keep it.
+
+It asks Android for one permission, Internet, and runs nothing in the background. It talks to the MeTube it is given and to YouTube (thumbnails, channel names), and to nobody else. It passes a username and password, or a Cloudflare Access service token, with every request. Android 8 or later; which formats play depends on the television's decoders. English and French.
+
+## Pages
+
+- [Showcase, English](https://costardrouge.github.io/metube-tv/): what it does, with a remote to try; every video, channel and picture shown is made up
+- [Showcase, French](https://costardrouge.github.io/metube-tv/fr/): the same page in French
+
+## Source
+
+- [Repository](https://github.com/CostardRouge/metube-tv): the source code
+- [README](https://github.com/CostardRouge/metube-tv#readme): build, install over ADB, settings, formats
+- [Changelog](https://github.com/CostardRouge/metube-tv/blob/main/CHANGELOG.md): what each release brought
+- [MeTube Web](https://costardrouge.github.io/metube-web/): the same library in a browser
+- [MeTube Sender](https://costardrouge.github.io/metube-extension/): the Chrome extension that sends videos to MeTube
