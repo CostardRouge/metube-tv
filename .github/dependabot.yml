@@ -21,18 +21,6 @@ updates:
       security:
         applies-to: security-updates
         patterns: ['*']
-    ignore:
-      # Held 2026-12-28, the whole androidx + Kotlin line, until the build's
-      # floor moves: Kotlin 2.5 needs the Android Gradle Plugin 8.8.2+ (we are
-      # on 8.5.2), and tv-material 1.1.0 with the Compose it pulls needs
-      # compileSdk 35 and AGP 8.6+ (we are on compileSdk 34). Raising AGP and
-      # compileSdk is a change to try on the TV, not dependency upkeep
-      # (docs/memory/release.md). Lift both entries in the pull request that
-      # raises them.
-      - dependency-name: 'org.jetbrains.kotlin*'
-        update-types: ['version-update:semver-minor']
-      - dependency-name: 'androidx.*'
-        update-types: ['version-update:semver-minor']
 
   - package-ecosystem: github-actions
     directory: /
