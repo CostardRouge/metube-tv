@@ -21,6 +21,14 @@ updates:
       security:
         applies-to: security-updates
         patterns: ['*']
+    ignore:
+      # Held 2026-12-28: Kotlin 2.5 needs the Android Gradle Plugin 8.8.2 or
+      # later (we are on 8.5.2), and a newer AGP asks for a newer compileSdk
+      # than 34 (docs/memory/release.md). Raising them together is a change to
+      # try on the TV, not dependency upkeep. Lift this once AGP and compileSdk
+      # have moved in their own pull request.
+      - dependency-name: 'org.jetbrains.kotlin*'
+        update-types: ['version-update:semver-minor']
 
   - package-ecosystem: github-actions
     directory: /
