@@ -36,6 +36,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
@@ -89,6 +90,7 @@ private val TEXT_SETTINGS = listOf(
 @Composable
 fun SettingsScreen() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var s by remember { mutableStateOf(SettingsStore.load(context)) }
     var editing by remember { mutableStateOf<TextSetting?>(null) }
@@ -145,11 +147,11 @@ fun SettingsScreen() {
                     title = stringResource(R.string.test),
                     value = testResult ?: stringResource(R.string.test_hint),
                     onClick = {
-                        testResult = context.getString(R.string.testing)
+                        testResult = resources.getString(R.string.testing)
                         scope.launch {
                             testResult = try {
                                 val (metube, ytdlp) = MeTubeClient(s).version()
-                                context.getString(R.string.connected, metube, ytdlp)
+                                resources.getString(R.string.connected, metube, ytdlp)
                             } catch (e: Exception) {
                                 describeError(context, e)
                             }
