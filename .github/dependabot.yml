@@ -30,6 +30,9 @@ updates:
         versions: ['>= 9.6']
       - dependency-name: 'com.android.application'
         update-types: ['version-update:semver-major']
+      # core 1.20 wants compileSdk 37 and AGP 9.1: same pull request.
+      - dependency-name: 'androidx.core:core-ktx'
+        versions: ['>= 1.20']
 
   - package-ecosystem: github-actions
     directory: /
