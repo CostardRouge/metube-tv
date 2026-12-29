@@ -83,6 +83,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -176,6 +177,7 @@ private fun countLabel(context: Context, n: Int) = context.resources.getQuantity
 @Composable
 fun HomeScreen() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
     var settings by remember { mutableStateOf(SettingsStore.load(context)) }
@@ -468,9 +470,9 @@ fun HomeScreen() {
                         progress = Positions.all(context)
                         Favourites.set(context, d.key, false)
                         favourites = Favourites.all(context)
-                        context.getString(if (gone == false) R.string.deleted_kept else R.string.deleted)
+                        resources.getString(if (gone == false) R.string.deleted_kept else R.string.deleted)
                     } catch (e: Exception) {
-                        context.getString(R.string.delete_failed, describeError(context, e))
+                        resources.getString(R.string.delete_failed, describeError(context, e))
                     }
                     Toast.makeText(context, text, Toast.LENGTH_LONG).show()
                     refresh++
@@ -555,7 +557,7 @@ fun VideoCard(
                 when (d.state) {
                     State.ACTIVE, State.PENDING -> {
                         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)))
-                        Text(d.percent?.let { context.getString(R.string.progress_percent, it.toInt()) } ?: "…",
+                        Text(d.percent?.let { stringResource(R.string.progress_percent, it.toInt()) } ?: "…",
                             style = MaterialTheme.typography.titleLarge, modifier = Modifier.align(Alignment.Center))
                         d.percent?.let { p -> Bar((p / 100).toFloat(), Modifier.align(Alignment.BottomStart)) }
                     }
@@ -613,7 +615,7 @@ private fun Hero(d: Download?, channel: String?, progress: Progress?, message: S
                 Text(d.title, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val added = if (d.state == State.DONE && d.timestamp > 0) {
                     val ms = (d.timestamp / 1_000_000).toLong()
-                    context.getString(R.string.added, DateUtils.getRelativeTimeSpanString(ms, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS))
+                    stringResource(R.string.added, DateUtils.getRelativeTimeSpanString(ms, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS))
                 } else null
                 Text(listOfNotNull(added, describeDownload(context, d).takeIf { it.isNotEmpty() }).joinToString(" · "),
                     style = MaterialTheme.typography.bodyMedium, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -622,7 +624,7 @@ private fun Hero(d: Download?, channel: String?, progress: Progress?, message: S
                         progress.resumable && progress.duration > 0 -> Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.width(140.dp)) { Bar(progress.fraction, Modifier) }
                             Spacer(Modifier.width(10.dp))
-                            Text(context.getString(R.string.resume_at, formatTime(progress.position), formatTime(progress.duration)),
+                            Text(stringResource(R.string.resume_at, formatTime(progress.position), formatTime(progress.duration)),
                                 style = MaterialTheme.typography.bodySmall, color = OnBackground)
                         }
                         progress.watched -> Text(stringResource(R.string.watched), style = MaterialTheme.typography.bodySmall, color = OnBackground)
@@ -675,7 +677,6 @@ private fun Rail(
     onSettings: () -> Unit,
     onRight: () -> Boolean,
 ) {
-    val context = LocalContext.current
     val width by animateDpAsState(if (expanded) RailExpanded else RailCollapsed, label = "rail")
     val icons = mapOf(
         Filter.All to Icons.Filled.Home,
@@ -750,7 +751,7 @@ private fun Rail(
         }
         RailItem(
             icon = { RailIcon(Icons.Filled.Settings) },
-            label = context.getString(R.string.settings),
+            label = stringResource(R.string.settings),
             trailing = null,
             selected = false,
             expanded = expanded,
