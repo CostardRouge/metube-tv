@@ -2,7 +2,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -12,9 +11,9 @@ val appVersion = Regex("\"version\":\\s*\"(\\d+)\\.(\\d+)\\.(\\d+)\"").find(root
 
 android {
     namespace = "com.costardrouge.metubetv"
-    // 36: the androidx and Compose releases of late 2026 ask for 35 or more.
-    // targetSdk stays 34: it is the one that changes how Android treats the app.
-    compileSdk = 36
+    // 37: core-ktx 1.20 asks for it. targetSdk stays 34: it is the one that
+    // changes how Android treats the app.
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.costardrouge.metubetv"
@@ -59,7 +58,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.tv:tv-material:1.1.0")
     implementation("androidx.activity:activity-compose:1.9.2")
-    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.6")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("androidx.media3:media3-exoplayer:1.4.1")
